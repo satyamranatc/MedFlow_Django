@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedFlow - Our Doctors</title>
+    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="./Doctor.css">
+</head>
+<body>
+
+    <nav>
+        <h2>MedFlow</h2>
+        <ul>
+            <li style="--t:0.2s;"><a href="/Home/Home.html">Home</a></li>
+            <li style="--t:0.4s;"><a href="/Doctor/Doctor.html">Doctors</a></li>
+            <li style="--t:0.6s;"><a href="/Patients/Patients.html">Patients</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Meet Our Specialists</h1>
+        <p>Book appointments with highly qualified and experienced healthcare professionals dedicated to your wellness.</p>
+    </header>
+
+    <!-- Search and Filter Bar -->
+    <div class="search-filter-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search doctors by name or specialty...">
+        <select>
+            <option value="">All Specialties</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="neurology">Neurology</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="general">General Medicine</option>
+        </select>
+    </div>
+
+    <div id="doctorContainer">
+
+
+    </div>
+    
+</body>
+<script src="./Doctor.js"></script>
+</html>
