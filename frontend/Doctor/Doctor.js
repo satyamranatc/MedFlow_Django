@@ -1,18 +1,18 @@
 let container = document.getElementById("doctorContainer")
 
-
-
 async function getData() {
+    let data;
     try {
-
-        let res = await fetch("");
-        let data = await res.json();
+        let res = await fetch("http://localhost:8000/api/doctors/");
+        if (!res.ok) throw new Error("Network response was not ok");
+        data = await res.json();
     }
     catch (e) {
+        console.log("Failed to fetch doctors from backend, using dummy data fallback:", e);
         let dummyDoctors = [
             {
                 name: "Dr. Firoz Sharma",
-                exp: "15 Yrs Exp",
+                experience: "15 Yrs Exp",
                 fee: "₹1,200",
                 desc: "Senior Consultant Cardiologist specializing in interventional cardiology, heart failure management, and preventive heart care.",
                 img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80",
@@ -20,7 +20,7 @@ async function getData() {
             },
             {
                 name: "Dr. Ananya Iyer",
-                exp: "10 Yrs Exp",
+                experience: "10 Yrs Exp",
                 fee: "₹800",
                 desc: "Dedicated Pediatrician expert in infant care, childhood nutrition, vaccination guidelines, and developmental pediatric care.",
                 img: "https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&w=600&q=80",
@@ -28,7 +28,7 @@ async function getData() {
             },
             {
                 name: "Dr. Vikram Roy",
-                exp: "12 Yrs Exp",
+                experience: "12 Yrs Exp",
                 fee: "₹1,500",
                 desc: "Acclaimed Neurologist specializing in neurodegenerative disorders, stroke treatment, chronic migraines, and sleep disorders.",
                 img: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80",
@@ -36,7 +36,7 @@ async function getData() {
             },
             {
                 name: "Dr. Sneha Kapoor",
-                exp: "8 Yrs Exp",
+                experience: "8 Yrs Exp",
                 fee: "₹900",
                 desc: "Consultant Dermatologist and Trichologist focused on clinical dermatology, acne treatments, hair restoration, and laser therapies.",
                 img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
@@ -44,7 +44,7 @@ async function getData() {
             },
             {
                 name: "Dr. Rahul Verma",
-                exp: "14 Yrs Exp",
+                experience: "14 Yrs Exp",
                 fee: "₹1,300",
                 desc: "Expert Orthopedic Surgeon specializing in joint replacement surgeries, sports injuries, and advanced arthroscopic interventions.",
                 img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80",
@@ -52,22 +52,18 @@ async function getData() {
             },
             {
                 name: "Dr. Priya Patel",
-                exp: "9 Yrs Exp",
+                experience: "9 Yrs Exp",
                 fee: "₹700",
                 desc: "Compassionate General Physician addressing chronic illness management, infectious diseases, and general health diagnostics.",
                 img: "https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=600&q=80",
                 specialty: "General Medicine"
             }
-
-        ]
-        console.log(e);
-        data = dummyDoctors
+        ];
+        data = dummyDoctors;
     }
-    
 
     display(data);
 }
-
 
 function display(allDoctors) {
     container.innerHTML = "";
@@ -82,20 +78,20 @@ function display(allDoctors) {
                 <h2>${i.name}</h2>
                 <div class="doctor-meta">
                     <span>MD, DM</span>
-                    <span class="experience">15 Yrs Exp</span>
+                    <span class="experience">${i.experience || i.exp}</span>
                 </div>
-                <p class="desc">Senior Consultant Cardiologist specializing in interventional cardiology, heart failure management, and preventive heart care.</p>
+                <p class="desc">${i.desc}</p>
                 <div class="card-footer">
                     <div class="fee-container">
                         <span class="fee-label">Consultation</span>
-                        <span class="fee-amount">₹1,200</span>
+                        <span class="fee-amount">${i.fee}</span>
                     </div>
-                    <button><a href="/Appointment/Appointment.html">Book Appointment</a></button>
+                    <button><a href="../Appointment/Appointment.html">Book Appointment</a></button>
                 </div>
             </div>
         </div>
-`
+`;
     }
 }
 
-getData()
+getData();
